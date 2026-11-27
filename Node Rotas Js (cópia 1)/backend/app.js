@@ -2,19 +2,29 @@ import express from "express";
 // variável parra acessar os métodos express
 const app = express();
 // ativa o leitor json
-app.use(expresse.json())
-
+app.use(express.json())
+// BD
+const usuario=[];
 // rota saída de dados
 app.get('/usuarios',(req, res)=>{
-    res.send("Informação Enviada")
-    res.json(usuario);
+    const nomeBusca = req.query.nome;
+    if(nomeBusca){
+        const nomes = usuario.filter( (i)=>{
+            return i.nome.toLowerCase().includes(nomeBusca.toLowerCase());
+        })
+        return res.status(200).json(nomes);
+    }
+    
+    
+    res.json([...usuario]);
 })
 
 app.post('/usuarios',(req, res)=> {
     console.log(req.body);
     usuario.push(req.body)
-    res.status(201).jason({mensagem:"Cliente Cadastrado!"})
+    res.status(201).json({mensagem:"Cliente Cadastrado!"})
 })
+
 
 app.listen(3000, ()=>{
     console.log("Servidor Rodando!")
